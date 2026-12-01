@@ -1,0 +1,120 @@
+[gd_scene load_steps=9 format=3 uid="uid://bmeaejv24pu6o"]
+
+[ext_resource type="Script" uid="uid://b2370feylhws5" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b7e26xicfwug7" path="res://ball.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bukhr22aax7li" path="res://boundary.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://detapgdtx50pv" path="res://node.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://72ks7pyk5yag" path="res://node_2.gd" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dktx0i76my6ye" path="res://ball_2.tscn" id="5_7mycd"]
+
+[sub_resource type="Theme" id="Theme_272bh"]
+PopupMenu/constants/v_separation = 4
+PopupMenu/font_sizes/font_size = 30
+
+[sub_resource type="Theme" id="Theme_7mycd"]
+PopupMenu/constants/v_separation = 4
+PopupMenu/font_sizes/font_size = 30
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1328.0
+offset_bottom = 776.0
+color = Color(0, 0, 0, 1)
+
+[node name="Boundary" parent="." instance=ExtResource("2_0xm2m")]
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("2_h2yge")
+
+[node name="ball" parent="Node" instance=ExtResource("1_ig7tw")]
+position = Vector2(240, 56)
+
+[node name="OptionButton" type="OptionButton" parent="Node"]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 157.0
+offset_bottom = 63.0
+theme = SubResource("Theme_272bh")
+theme_override_font_sizes/font_size = 40
+item_count = 10
+popup/item_0/text = "Mercury"
+popup/item_0/id = 0
+popup/item_1/text = "Venus"
+popup/item_1/id = 1
+popup/item_2/text = "Earth"
+popup/item_2/id = 2
+popup/item_3/text = "Moon(Luna)"
+popup/item_3/id = 3
+popup/item_4/text = "Mars"
+popup/item_4/id = 4
+popup/item_5/text = "Jupiter"
+popup/item_5/id = 5
+popup/item_6/text = "Saturn"
+popup/item_6/id = 6
+popup/item_7/text = "Uranus"
+popup/item_7/id = 7
+popup/item_8/text = "Neptune"
+popup/item_8/id = 8
+popup/item_9/text = "Pluto"
+popup/item_9/id = 9
+
+[node name="Node2" type="Node" parent="."]
+script = ExtResource("4_lquwl")
+
+[node name="ball2" parent="Node2" instance=ExtResource("5_7mycd")]
+position = Vector2(1096, 48)
+
+[node name="OptionButton2" type="OptionButton" parent="Node2"]
+custom_minimum_size = Vector2(250, 50)
+offset_left = 880.0
+offset_top = 32.0
+offset_right = 1005.0
+offset_bottom = 63.0
+theme = SubResource("Theme_7mycd")
+theme_override_font_sizes/font_size = 40
+item_count = 10
+popup/item_0/text = "Mercury"
+popup/item_0/id = 0
+popup/item_1/text = "Venus"
+popup/item_1/id = 1
+popup/item_2/text = "Earth"
+popup/item_2/id = 2
+popup/item_3/text = "Moon(Luna)"
+popup/item_3/id = 3
+popup/item_4/text = "Mars"
+popup/item_4/id = 4
+popup/item_5/text = "Jupiter"
+popup/item_5/id = 5
+popup/item_6/text = "Saturn"
+popup/item_6/id = 6
+popup/item_7/text = "Uranus"
+popup/item_7/id = 7
+popup/item_8/text = "Neptune"
+popup/item_8/id = 8
+popup/item_9/text = "Pluto"
+popup/item_9/id = 9
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = 640.0
+offset_right = 656.0
+offset_bottom = 320.0
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+offset_left = 640.0
+offset_top = 401.0
+offset_right = 656.0
+offset_bottom = 721.0
+
+[node name="Button" type="Button" parent="."]
+offset_left = 571.0
+offset_top = 320.0
+offset_right = 728.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 50
+text = "START"
+
+[connection signal="item_selected" from="Node/OptionButton" to="Node" method="_on_option_button_item_selected"]
+[connection signal="item_selected" from="Node2/OptionButton2" to="Node2" method="_on_option_button_2_item_selected"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
